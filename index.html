@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#250d19">
+    <meta name="description" content="Un regalo navideño creado con cariño, para alguien muy especial.">
+
+    <title>Un regalo que no cabe en una caja ♡</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icono -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+</head>
+
+<body>
+
+    <!-- Fondo atmosférico -->
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-glow glow-one"></div>
+        <div class="ambient-glow glow-two"></div>
+        <div class="ambient-glow glow-three"></div>
+    </div>
+
+    <!-- Luces navideñas -->
+    <div class="christmas-lights" aria-hidden="true">
+        <span class="light light-red"></span>
+        <span class="light light-gold"></span>
+        <span class="light light-green"></span>
+        <span class="light light-white"></span>
+        <span class="light light-red"></span>
+        <span class="light light-gold"></span>
+        <span class="light light-green"></span>
+        <span class="light light-white"></span>
+    </div>
+
+    <!-- Nieve -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Control de música -->
+    <button
+        class="music-control"
+        id="music-toggle"
+        type="button"
+        aria-label="Activar música"
+        aria-pressed="false"
+    >
+        <span class="music-icon">♫</span>
+        <span class="music-label">Música</span>
+    </button>
+
+    <audio id="background-music" loop preload="none">
+        <source src="assets/audio/christmas.mp3" type="audio/mpeg">
+        Tu navegador no admite audio.
+    </audio>
+
+    <!-- Indicador de progreso -->
+    <div class="story-progress" aria-label="Progreso de la experiencia">
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">01 / 06</span>
+    </div>
+
+    <main id="experience">
+
+        <!-- =====================================
+             ESCENA 1: EL REGALO
+        ====================================== -->
+        <section class="scene scene-intro active" id="scene-1">
+
+            <div class="scene-content intro-content">
+
+                <p class="eyebrow intro-eyebrow">
+                    UNA PEQUEÑA SORPRESA NAVIDEÑA
+                </p>
+
+                <h1 class="main-title">
+                    Un regalo que
+                    <span>no cabe en una caja</span>
+                </h1>
+
+                <p class="intro-description">
+                    Hay regalos que se envuelven con papel...
+                    y otros que se preparan con el corazón.
+                </p>
+
+                <div class="gift-container" id="gift-container">
+
+                    <div class="gift-sparkles" aria-hidden="true">
+                        <span>✦</span>
+                        <span>·</span>
+                        <span>✧</span>
+                        <span>·</span>
+                        <span>✦</span>
+                    </div>
+
+                    <div class="gift-box">
+
+                        <div class="gift-lid" id="gift-lid">
+                            <div class="gift-lid-ribbon"></div>
+                            <div class="gift-bow">
+                                <span class="bow-loop bow-left"></span>
+                                <span class="bow-loop bow-right"></span>
+                                <span class="bow-knot"></span>
+                            </div>
+                        </div>
+
+                        <div class="gift-body">
+                            <div class="gift-ribbon"></div>
+                            <div class="gift-front-decoration">♡</div>
+                        </div>
+
+                        <div class="gift-glow"></div>
+                    </div>
+
+                </div>
+
+                <button class="primary-button gift-open-button" id="open-gift" type="button">
+                    <span>abrir la sorpresa</span>
+                    <span class="button-arrow">✧</span>
+                </button>
+
+                <p class="small-note">
+                    Hecho especialmente para ti · Navidad 2026
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             ESCENA 2: LAS PALABRAS
+        ====================================== -->
+        <section class="scene scene-words" id="scene-2">
+
+            <div class="scene-content words-content">
+
+                <p class="eyebrow">ANTES DE CONTINUAR...</p>
+
+                <h2 class="section-title">
+                    Quiero contarte algo Moshi
+                </h2>
+
+                <div class="poetic-text" id="poetic-text">
+
+                    <p class="poetic-line">
+                        Dicen que la Navidad es una época de luces,
+                        de deseos, de familia y de pequeños milagros.
+                    </p>
+
+                    <p class="poetic-line">
+                        Que el mundo se vuelve un poquito más pacifico,
+                        y que hasta las noches parecen tener magia.
+                    </p>
+
+                    <p class="poetic-line">
+                        Pero hay algo que aprendí:
+                        no todas las cosas bonitas necesitan nieve,
+                        frio, estrellas o luces para brillar.
+                    </p>
+
+                    <p class="poetic-line highlight-line">
+                        Algunas simplemente llegan a tu vida...
+                        y la hacen diferente, más bonita de vivir.
+                    </p>
+
+                </div>
+
+                <div class="decorative-divider">
+                    <span>✧</span>
+                    <span class="divider-line"></span>
+                    <span>♡</span>
+                    <span class="divider-line"></span>
+                    <span>✧</span>
+                </div>
+
+                <button class="primary-button next-scene" data-next="3" type="button">
+                    <span>Continuar</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             ESCENA 3: RECUERDOS
+        ====================================== -->
+        <section class="scene scene-memories" id="scene-3">
+
+            <div class="scene-content memories-content">
+
+                <p class="eyebrow">PEQUEÑOS INSTANTES, GRANDES RECUERDOS</p>
+
+                <h2 class="section-title">
+                    Un pedacito de nosotros
+                </h2>
+
+                <p class="section-description">
+                    Porque incluso los momentos más sencillos
+                    merecen un lugar especial.
+                </p>
+
+                <div class="memory-gallery">
+
+                    <article class="memory-card memory-card-one">
+                        <div class="memory-image-wrapper">
+                            <img
+                                src="assets/images/recuerdo1.jpg"
+                                alt="Primer recuerdo especial"
+                                class="memory-image"
+                                loading="lazy"
+                            >
+                            <div class="memory-image-overlay"></div>
+                        </div>
+
+                        <div class="memory-caption">
+                            <span class="memory-number">01</span>
+                            <p>No siempre estaba atento a sus fotos sorpresas</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-two">
+                        <div class="memory-image-wrapper">
+                            <img
+                                src="assets/images/recuerdo2.jpg"
+                                alt="Segundo recuerdo especial"
+                                class="memory-image"
+                                loading="lazy"
+                            >
+                            <div class="memory-image-overlay"></div>
+                        </div>
+
+                        <div class="memory-caption">
+                            <span class="memory-number">02</span>
+                            <p>Un beso que tocó mi corazón</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-three">
+                        <div class="memory-image-wrapper">
+                            <img
+                                src="assets/images/recuerdo3.jpg"
+                                alt="Tercer recuerdo especial"
+                                class="memory-image"
+                                loading="lazy"
+                            >
+                            <div class="memory-image-overlay"></div>
+                        </div>
+
+                        <div class="memory-caption">
+                            <span class="memory-number">03</span>
+                            <p>Tu sonriendo, mientras me das calma y seguridad</p>
+                        </div>
+                    </article>
+
+                    <!-- CUARTO RECUERDO -->
+                    <article class="memory-card memory-card-four">
+                        <div class="memory-image-wrapper">
+                            <img
+                                src="assets/images/recuerdo4.jpg"
+                                alt="Cuarto recuerdo especial"
+                                class="memory-image"
+                                loading="lazy"
+                            >
+                            <div class="memory-image-overlay"></div>
+                        </div>
+
+                        <div class="memory-caption">
+                            <span class="memory-number">04</span>
+                            <p>Un divertido momento juntos que nos hizo reír mucho</p>
+                        </div>
+                    </article>
+
+                    <!-- QUINTO RECUERDO -->
+                    <article class="memory-card memory-card-five">
+                        <div class="memory-image-wrapper">
+                            <img
+                                src="assets/images/recuerdo5.jpg"
+                                alt="Quinto recuerdo especial"
+                                class="memory-image"
+                                loading="lazy"
+                            >
+                            <div class="memory-image-overlay"></div>
+                        </div>
+
+                        <div class="memory-caption">
+                            <span class="memory-number">05</span>
+                            <p>Una foto que nos tomaron desprevenidos</p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="gallery-hint">
+                    Toca una fotografía para contemplarla de cerca.
+                </p>
+
+                <button class="primary-button next-scene" data-next="4" type="button">
+                    <span>Hay algo más...</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             ESCENA 4: SI PUDIERA ESTAR AHÍ
+        ====================================== -->
+        <section class="scene scene-presence" id="scene-4">
+
+            <div class="scene-content presence-content">
+
+                <div class="winter-window" aria-hidden="true">
+                    <div class="window-frame">
+                        <div class="window-cross vertical-cross"></div>
+                        <div class="window-cross horizontal-cross"></div>
+                        <div class="window-moon"></div>
+                        <div class="window-star star-one">✦</div>
+                        <div class="window-star star-two">✧</div>
+                        <div class="window-star star-three">·</div>
+                    </div>
+                </div>
+
+                <p class="eyebrow">UN DESEO DE NAVIDAD</p>
+
+                <h2 class="section-title">
+                    Si pudiera estar ahí...
+                </h2>
+
+                <div class="presence-letter">
+
+                    <p>
+                        Me gustaría compartir contigo una noche tranquila,
+                        de esas en las que el tiempo parece caminar despacio.
+                    </p>
+
+                    <p>
+                        Ver las luces, escuchar música navideña,
+                        tomar chocolate caliente, abrazarnos,
+                        reírnos de cualquier tontería y disfrutar
+                        de esos pequeños momentos que terminan
+                        convirtiéndose en recuerdos.
+                    </p>
+
+                    <p class="presence-highlight">
+                        Y aunque no siempre podamos compartir el mismo lugar,
+                        hay detalles que pueden viajar mucho más lejos
+                        que cualquier distancia.
+                    </p>
+
+                </div>
+
+                <div class="floating-stars" aria-hidden="true">
+                    <span>✧</span>
+                    <span>✦</span>
+                    <span>·</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                </div>
+
+                <button class="primary-button next-scene" data-next="5" type="button">
+                    <span>Leer algo especial</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             ESCENA 5: LA CARTA
+        ====================================== -->
+        <section class="scene scene-letter" id="scene-5">
+
+            <div class="scene-content letter-content">
+
+                <p class="eyebrow">UNAS PALABRAS PARA TI</p>
+
+                <h2 class="section-title">
+                    Con todo mi cariño
+                </h2>
+
+                <div class="envelope-container" id="envelope-container">
+
+                    <div class="envelope" id="envelope">
+
+                        <div class="envelope-back"></div>
+
+                        <!-- HOJA DE LA CARTA -->
+                        <div class="letter-paper" id="letter-paper">
+
+                            <!-- Pliegues decorativos de la hoja -->
+                            <div class="letter-fold letter-fold-top" aria-hidden="true"></div>
+                            <div class="letter-fold letter-fold-bottom" aria-hidden="true"></div>
+                            <div class="letter-crease" aria-hidden="true"></div>
+
+                            <!-- CONTENIDO LEGIBLE -->
+                            <div class="letter-paper-content">
+
+                                <p class="letter-date">
+                                    25 de diciembre de 2026
+                                </p>
+
+                                <h3>Para ti, Mi Reina ♡</h3>
+
+                                <div class="letter-body">
+
+                                    <p>
+                                        Hay cosas que a veces son difíciles
+                                        de expresar en una conversación,
+                                        así que quise reunir algunas palabras
+                                        y convertirlas en un pequeño regalo.
+                                    </p>
+
+                                    <p>
+                                        Gracias por cada conversación,
+                                        cada risa, cada detalle y cada instante
+                                        que ha formado parte de nuestra historia.
+                                    </p>
+
+                                    <p>
+                                        No necesito que todos los días sean
+                                        perfectos para encontrar razones
+                                        por las que valorar lo que compartimos.
+                                    </p>
+
+                                    <p>
+                                        Se que este año estuvo lleno de desafíos, pero también de momentos
+                                        que nos hicieron crecer y aprender juntos, y eso es algo que siempre llevaré en mi corazón,
+                                        ya que sin importar las dificultades, siempre encontramos la manera de apoyarnos y seguir adelante juntos.
+                                    </p>
+
+                                    <p>
+                                        Deseo que esta Navidad te recuerde
+                                        lo valiosa que eres, que nunca te falten
+                                        motivos para sonreír y que el futuro
+                                        te encuentre persiguiendo todo aquello
+                                        que te hace feliz.
+                                    </p>
+
+                                    <p>
+                                        Y si algo quiero regalarte hoy,
+                                        además de estas palabras, es el deseo
+                                        de que sigamos construyendo recuerdos
+                                        bonitos, con paciencia, sinceridad
+                                        y mucho cariño.
+                                    </p>
+
+                                </div>
+
+                                <div class="letter-signature">
+                                    <span>Con cariño,</span>
+                                    <strong>Dylan ♡</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FRENTE DEL SOBRE -->
+                        <div class="envelope-front"></div>
+
+                        <!-- SOLAPA -->
+                        <div class="envelope-flap"></div>
+
+                        <!-- SELLO DE CERA -->
+                        <div class="wax-seal" id="wax-seal">
+                            <span>♡</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="letter-hint" id="letter-hint">
+                    Abre el sobre para descubrir la carta.
+                </p>
+
+                <button class="primary-button" id="open-letter" type="button">
+                    <span>Abrir mi carta</span>
+                    <span class="button-arrow">✧</span>
+                </button>
+
+                <button class="secondary-button" id="print-letter" type="button">
+                    <span>Guardar carta en PDF</span>
+                    <span>♧</span>
+                </button>
+
+                <button class="primary-button next-scene" data-next="6" type="button">
+                    <span>Una última sorpresa</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             ESCENA 6: LA SORPRESA FINAL
+        ====================================== -->
+        <section class="scene scene-finale" id="scene-6">
+
+            <div class="finale-stars" aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>·</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>·</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+
+            <div class="scene-content finale-content">
+
+                <p class="eyebrow">Y ANTES DE QUE TERMINE ESTA SORPRESA...</p>
+
+                <div class="finale-symbol">♡</div>
+
+                <h2 class="finale-title">
+                    Feliz Navidad,
+                    <span>Mi Amor</span>
+                </h2>
+
+                <p class="finale-message">
+                    Que la magia de esta noche te acompañe,
+                    que tus sueños encuentren caminos y se hagan realidad,
+                    y que nunca olvides cuántas cosas bonitas
+                    todavía te esperan.
+                </p>
+
+                <div class="finale-divider">
+                    <span>✧</span>
+                    <span></span>
+                    <span>♡</span>
+                    <span></span>
+                    <span>✧</span>
+                </div>
+
+                <p class="finale-dedication">
+                    Este pequeño universo fue creado
+                    pensando en ti.
+                </p>
+
+                <p class="finale-signature">
+                    Con cariño, Dylan.
+                </p>
+
+                <button class="secondary-button restart-button" id="restart-experience" type="button">
+                    <span>Volver a vivir la sorpresa</span>
+                    <span>↻</span>
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Visor de fotografías -->
+    <div class="image-viewer" id="image-viewer" aria-hidden="true">
+        <button
+            class="viewer-close"
+            id="viewer-close"
+            type="button"
+            aria-label="Cerrar fotografía"
+        >
+            ×
+        </button>
+
+        <img id="viewer-image" src="" alt="Fotografía ampliada">
+    </div>
+
+
+    <!-- Partículas de celebración -->
+    <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
+
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+        <span>Hecho con Amor y mucho cariño</span>
+        <span>✧</span>
+        <span>Navidad 2026</span>
+    </footer>
+
+
+    <!-- JavaScript principal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
